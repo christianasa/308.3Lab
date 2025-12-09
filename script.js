@@ -1,14 +1,69 @@
-for (let i = 1; i <= 100; i++) {
-    if (i % 3 == 0 && i % 5 == 0) {
-        console.log("Fizz Buzz");
-    } else if (i % 3 == 0) {
-        console.log("Fizz");
-    } else if (i % 5 == 0) {
-        console.log("Buzz");
+//for (let i = 1; i <= 100; i++) {
+   // if (i % 3 == 0 && i % 5 == 0) {
+      //  console.log("Fizz Buzz");
+    //} else if (i % 3 == 0) {
+    //    console.log("Fizz");
+    //} else if (i % 5 == 0) {
+    //   console.log("Buzz");
+   // } else {
+    //    console.log(i);
+   // }
+//}
+
+// Starting CSV code
+let str = `ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor’s Assistant,26`;
+
+// What do we know?
+// 4 variables for cells, start with an empty string
+// Cells are Separated by commas
+//Rows are separated by new lines
+console
+
+//Categories
+//Commas <- very specfic 
+// newline escape sequence <- very specfic 
+//EVRYTHING else
+// Consl.log(cell1, cell2, cell3, cell4);
+
+//Variables
+let cell1 = "";
+let cell2 = "";
+let cell3 = "";
+let cell4 = "";
+
+let commas = 0;
+
+for (let i = 0; i < str.length; i++) {
+    let current = str[i];
+
+    if (current == ",") {
+        commas++;
+    } else if (current == "/n") {
+        console.log(cell1, cell2, cell3, cell4);
+        cell1 = '';
+        cell2 = '';
+        cell3 = '';
+        cell4 = '';
+
+        commas = 0;
     } else {
-        console.log(i);
+        if (commas == 0) {
+            cell1 += current;
+        } else if (commas == 1) {
+            cell2 += current;
+        } else if (commas == 3) {
+            cell3 += current;
+        } else {
+            cell4 += current;
+        }
+    }
+
+    if (i + 1 == str.length) {
+        console.log(cell1, cell2, cell3, cell4);
     }
 }
+// IF str[i] == ',' dor this
+//ELSE IF str[i] == '/n' do this
+// ELSE its a char - do this 
 
-let str = `ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor’s Assistant,26`;
 
